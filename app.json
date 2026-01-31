@@ -1,0 +1,57 @@
+{
+  "expo": {
+    "name": "Network Troubleshooter",
+    "slug": "network-troubleshooter",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "scheme": "networktroubleshooter",
+    "userInterfaceStyle": "automatic",
+    "splash": {
+      "image": "./assets/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#1976D2"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.yourcompany.networktroubleshooter",
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "We need your location to map network issues in your area and help identify regional connectivity problems.",
+        "NSLocationAlwaysAndWhenInUseUsageDescription": "We need your location to map network issues in your area and help identify regional connectivity problems."
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#1976D2"
+      },
+      "package": "com.yourcompany.networktroubleshooter",
+      "permissions": [
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_COARSE_LOCATION",
+        "ACCESS_NETWORK_STATE",
+        "ACCESS_WIFI_STATE",
+        "INTERNET"
+      ]
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "static",
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-location",
+        {
+          "locationAlwaysAndWhenInUsePermission": "Allow $(PRODUCT_NAME) to use your location to map network issues."
+        }
+      ],
+      "expo-sqlite",
+      "./plugins/withARPScanner"
+    ],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}
